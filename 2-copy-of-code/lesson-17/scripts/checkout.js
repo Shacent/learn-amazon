@@ -5,21 +5,51 @@ import { loadCart } from '../data/cart.js';
 // import '../data/cart-class.js';
 // import '../data/backend-practice.js';
 
-/*
-new Promise((resolve) => {
+Promise.all([
+    new Promise((resolve) => {
     console.log('start promises')
-    loadProducts(() => {
-        console.log('finish loading');
-        resolve();
-    });
-}).then(() => {
-    renderOrderSummary();
-    renderPaymentSummary();
-})
-*/
+        loadProducts(() => {
+            console.log('finish loading');
+            resolve('value1');
+        });
+    }),
+    new Promise((resolve) => {
+        loadCart(() => {
+            resolve();
+        });
+    })
 
-loadProducts(() => {
-    l 
+]).then((values) => {
+    console.log(values);
     renderOrderSummary();
     renderPaymentSummary();
 });
+
+// new Promise((resolve) => {
+//     console.log('start promises')
+//     loadProducts(() => {
+//         console.log('finish loading');
+//         resolve('value1');
+//     });
+
+// }).then((value) => {
+//     console.log(value);
+//     return new Promise((resolve) => {
+//         loadCart(() => {
+//             resolve();
+//         });
+//     }); 
+
+// }).then(() => {
+//     renderOrderSummary();
+//     renderPaymentSummary();
+// })
+
+
+// loadProducts(() => {
+//     loadCart(() =>{
+//         renderOrderSummary();
+//         renderPaymentSummary();
+//     }); 
+    
+// });
